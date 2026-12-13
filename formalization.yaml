@@ -1,0 +1,112 @@
+version: "v0.4"
+result_origin: original
+
+project:
+  name: "Effective rational S-unit equations"
+  description: >-
+    Let S be a finite set of primes. A rational S-unit is a nonzero fraction in
+    lowest terms with all prime divisors of its numerator and denominator in S.
+    For u + v = 1 with u and v rational S-units of either sign, and 0 < ε ≤ 1,
+    we prove (1 − ε) max(h(u), h(v)) < ∑_{p∈S} log p + 3(1 + log 2) R(3, ⌈1/ε⌉).
+    Here h(x/y) = log max(|x|, y) for coprime integers x,y with y positive,
+    all logarithms are natural, and R is the explicit granvilleCutoff in
+    SUnitChallenge.lean. Applying the whole-value Granville inequality to
+    XY(X − Y) in both orders gives the same constant for both heights.
+    For ε < 1 this bounds the height in terms of the prime support alone
+    at fixed precision.
+  authors: ["Sigurd Høystad"]
+  responsible_maintainers: ["Sigurd Høystad"]
+  license: "Apache-2.0"
+
+sources:
+  - title: "Effective rational S-unit equations"
+    type: original-proof
+    relationship: other
+    note: >-
+      This entry records the explicit simultaneous bound and its reduction
+      to the additive radical inequality proved in the linked Lean development.
+      Priority for effective bounds on S-unit equations is not claimed.
+  - title: "Vojta's conjecture and strong Bombieri–Lang"
+    authors: ["OpenAI"]
+    type: paper
+    relationship: other
+    id: "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf"
+    location: "11 December 2026, Theorem 3.1 and Appendix A"
+    note: >-
+      [V] supplies the integer probe obstruction and scales used upstream
+      in the proof of the whole-value inequality.
+  - title: "The abc conjecture"
+    authors: ["OpenAI"]
+    type: paper
+    relationship: other
+    id: "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026/paper.pdf"
+    location: "11 December 2026, Theorem A and Lemmas 2.2, 3.2 and 3.3"
+    note: >-
+      [W] proves an effective abc inequality. Its Witt-ring substitution,
+      counting and power-translation methods enter through the upstream Lean
+      modules. This reduction uses the proved Granville inequality directly.
+  - title: "ABC allows us to count squarefrees"
+    authors: ["Andrew Granville"]
+    type: paper
+    relationship: background
+    id: "https://doi.org/10.1155/S1073792898000592"
+    location: "International Mathematics Research Notices, Vol. 1998, Issue 19 (1998), pp. 991–1009"
+  - title: "Rational approximations to algebraic numbers"
+    authors: ["Klaus Friedrich Roth"]
+    type: paper
+    relationship: background
+    id: "https://doi.org/10.1112/S0025579300000644"
+    location: "Mathematika, Vol. 2, Issue 1 (1955), pp. 1–20"
+  - title: "Rational approximations to algebraic numbers"
+    authors: ["D. Ridout"]
+    type: paper
+    relationship: background
+    id: "https://doi.org/10.1112/S0025579300001182"
+    location: "Mathematika, Vol. 4, Issue 2 (1957), pp. 125–131"
+
+related_formalizations:
+  - id: "https://github.com/saasom/effective-granville-ridout-roth/tree/c9639a711c8d4546fa6b61c793086f47a74edbe7"
+    relationship: builds-on
+    note: >-
+      saasom/effective-granville-ridout-roth@c9639a711c8d4546fa6b61c793086f47a74edbe7
+      provides EffectiveGranville.Descent.granville_additive and
+      EffectiveGranville.Descent.strong, including the Lean inputs from OpenAI.
+  - id: "https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory"
+    relationship: other
+    note: >-
+      The pinned GranvilleRidout package includes the port of OpenAI's
+      obstruction and auxiliary polynomial proofs used transitively here.
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11D61", "11D75", "11J25"]
+
+automation:
+  methods:
+    - method: agent
+      models: ["Gemini Neon", "GPT-6.3 Astra"]
+      framework: "ChatGPT and OpenAI Codex"
+      tool_setup: "Lean 4.35.0, Mathlib, Lake Comparator, Lean kernel and con-ron"
+  notes: >-
+    Under Sigurd Høystad's direction, Gemini Neon and GPT-6.3 Astra contributed
+    to the mathematical reduction, proof development, documentation and checks.
+
+status:
+  scope: >-
+    SUnitSolution.lean proves the one public theorem. The separate comparison
+    challenge contains a single placeholder. The real-valued multiplier is
+    noncomputable in Lean. At ε = 1 the inequality gives no upper height bound.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "EffectiveSUnit.effective_s_unit_equation"
+      file: "SUnitSolution.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+
+review:
+  status: agent-reviewed
+  notes: >-
+    Local statement, proof and dependency checks. No peer review or
+    comprehensive literature search is claimed.

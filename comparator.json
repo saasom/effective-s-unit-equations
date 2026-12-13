@@ -1,0 +1,6 @@
+{
+  "challenge_module": "SUnitChallenge",
+  "solution_module": "SUnitSolution",
+  "theorem_names": ["EffectiveSUnit.effective_s_unit_equation"],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"]
+}
